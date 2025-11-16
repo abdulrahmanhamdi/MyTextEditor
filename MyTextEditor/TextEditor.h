@@ -28,4 +28,6 @@ public:
 
     // Saves the current content (from vector) back to the file
     void saveFile();
+
+    void editLine(int lineNumber, const std::string& newLineText);
 };

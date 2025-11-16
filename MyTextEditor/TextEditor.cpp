@@ -70,3 +70,13 @@ void TextEditor::saveFile() {
         std::cerr << "[Error: Could not open file for writing]" << std::endl;
     }
 }
+// editLine implementation
+void TextEditor::editLine(int lineNumber, const std::string& newLineText) {
+    if (lineNumber > 0 && lineNumber <= lines.size()) {
+        lines[lineNumber - 1] = newLineText;
+        std::cout << "[Line " << lineNumber << " updated]" << std::endl;
+    }
+    else {
+        std::cout << "[Error: Invalid line number]" << std::endl;
+    }
+}
