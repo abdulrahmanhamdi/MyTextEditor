@@ -30,4 +30,6 @@ public:
     void saveFile();
 
     void editLine(int lineNumber, const std::string& newLineText);
+
+    void search(const std::string& query);
 };

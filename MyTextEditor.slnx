@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="MyTextEditor/MyTextEditor.vcxproj" />
+  <Project Path="MyTextEditor/MyTextEditor.vcxproj" Id="81bcc11c-92dc-411d-b622-dbf3e79cab47" />
 </Solution>

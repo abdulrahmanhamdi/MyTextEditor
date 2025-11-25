@@ -1,9 +1,9 @@
-#include "TextEditor.h" // Include the header file we just defined
-#include <iomanip> // For std::setw (formatting line numbers)
+#include "TextEditor.h" 
+#include <iomanip> 
 
 // Constructor implementation
 TextEditor::TextEditor(const std::string& fname) : filename(fname) {
-    loadFile(); // Call the private load function
+    loadFile();
 }
 
 // Private loadFile implementation
@@ -18,8 +18,6 @@ void TextEditor::loadFile() {
         std::cout << "[File loaded successfully: " << filename << "]" << std::endl;
     }
     else {
-        // If file doesn't exist, it's not an error.
-        // It will be created on the first save.
         std::cout << "[New file will be created: " << filename << "]" << std::endl;
     }
 }
@@ -32,7 +30,6 @@ void TextEditor::display() {
     }
     std::cout << "--- Content of " << filename << " ---" << std::endl;
     for (size_t i = 0; i < lines.size(); ++i) {
-        // std::setw(4) ensures line numbers are aligned
         std::cout << std::setw(4) << i + 1 << " | " << lines[i] << std::endl;
     }
     std::cout << "---------------------------------" << std::endl;
@@ -46,9 +43,8 @@ void TextEditor::addLine(const std::string& newLine) {
 
 // deleteLine implementation
 void TextEditor::deleteLine(int lineNumber) {
-    // Check for valid line number (1-based index)
     if (lineNumber > 0 && lineNumber <= lines.size()) {
-        lines.erase(lines.begin() + (lineNumber - 1)); // Convert to 0-based index
+        lines.erase(lines.begin() + (lineNumber - 1));
         std::cout << "[Line " << lineNumber << " deleted]" << std::endl;
     }
     else {
@@ -58,10 +54,10 @@ void TextEditor::deleteLine(int lineNumber) {
 
 // saveFile implementation
 void TextEditor::saveFile() {
-    std::ofstream file(filename); // Opens the file for writing (overwrites existing)
+    std::ofstream file(filename);
     if (file.is_open()) {
         for (const std::string& line : lines) {
-            file << line << std::endl; // Write each line from vector to file
+            file << line << std::endl;
         }
         file.close();
         std::cout << "[Changes saved successfully to " << filename << "]" << std::endl;
@@ -70,6 +66,7 @@ void TextEditor::saveFile() {
         std::cerr << "[Error: Could not open file for writing]" << std::endl;
     }
 }
+
 // editLine implementation
 void TextEditor::editLine(int lineNumber, const std::string& newLineText) {
     if (lineNumber > 0 && lineNumber <= lines.size()) {
@@ -79,4 +76,22 @@ void TextEditor::editLine(int lineNumber, const std::string& newLineText) {
     else {
         std::cout << "[Error: Invalid line number]" << std::endl;
     }
+}
+
+// search implementation
+void TextEditor::search(const std::string& query) {
+    std::cout << "--- Search Results for \"" << query << "\" ---" << std::endl;
+    bool found = false;
+
+    for (size_t i = 0; i < lines.size(); ++i) {
+        if (lines[i].find(query) != std::string::npos) {
+            std::cout << "Line " << i + 1 << ": " << lines[i] << std::endl;
+            found = true;
+        }
+    }
+
+    if (!found) {
+        std::cout << "[No matches found]" << std::endl;
+    }
+    std::cout << "-----------------------------------" << std::endl;
 }

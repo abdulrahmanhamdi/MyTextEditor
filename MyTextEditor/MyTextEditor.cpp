@@ -1,5 +1,5 @@
-#include "TextEditor.h"   // Import our TextEditor class
-#include <limits>         // For clearing input buffer
+#include "TextEditor.h"
+#include <limits>
 
 // Function to display the menu
 void showMenu() {
@@ -7,9 +7,10 @@ void showMenu() {
     std::cout << "1. Display File" << std::endl;
     std::cout << "2. Add New Line" << std::endl;
     std::cout << "3. Delete Line" << std::endl;
-    std::cout << "4. Edit Line" << std::endl;     // New option
-    std::cout << "5. Save File" << std::endl;     // Shifted from case 4
-    std::cout << "6. Exit" << std::endl;          // Exit is now case 6
+    std::cout << "4. Edit Line" << std::endl;
+    std::cout << "5. Search Text" << std::endl;
+    std::cout << "6. Save File" << std::endl;
+    std::cout << "7. Exit" << std::endl;
     std::cout << "Enter your choice: ";
 }
 
@@ -18,15 +19,14 @@ int main() {
     std::cout << "Enter filename (e.g., myFile.txt): ";
     std::getline(std::cin, filename);
 
-    TextEditor editor(filename); // Create the editor object
+    TextEditor editor(filename);
 
     int choice;
-    std::string buffer; // For reading text input
+    std::string buffer;
 
     do {
         showMenu();
 
-        // Read the user choice safely
         while (!(std::cin >> choice)) {
             std::cout << "[Invalid input. Please enter a number]" << std::endl;
             std::cin.clear();
@@ -34,7 +34,6 @@ int main() {
             showMenu();
         }
 
-        // Clear newline leftover from std::cin
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
         switch (choice) {
@@ -81,11 +80,18 @@ int main() {
             break;
         }
 
-        case 5:
+        case 5: {
+            std::cout << "Enter text to search for: ";
+            std::getline(std::cin, buffer);
+            editor.search(buffer);
+            break;
+        }
+
+        case 6:
             editor.saveFile();
             break;
 
-        case 6: {
+        case 7: {
             std::cout << "Save before exiting? (y/n): ";
             char saveChoice;
             std::cin >> saveChoice;
@@ -102,7 +108,7 @@ int main() {
             std::cout << "[Invalid choice, please try again]" << std::endl;
         }
 
-    } while (choice != 6); // Exit on 6
+    } while (choice != 7);
 
     return 0;
 }
